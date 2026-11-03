@@ -3,10 +3,26 @@
 import { useActionState } from "react"
 import Image from "next/image"
 
-import { loginFormAction } from "./actions"
+import { loginFormAction } from "@/app/login/actions"
 import { PrimaryButton } from "@/components/primary-button"
 
-export default function LoginForm() {
+export interface LoginFormProps {
+  buttonLabel: string
+  heading: string
+  helperText: string
+  footerLabel: string
+  footerLinkLabel: string
+  footerHref: string
+}
+
+export default function LoginForm({
+  buttonLabel,
+  heading,
+  helperText,
+  footerLabel,
+  footerLinkLabel,
+  footerHref,
+}: LoginFormProps) {
   const [state, formAction, isPending] = useActionState(loginFormAction, {
     message: "",
     error: false,
@@ -23,10 +39,8 @@ export default function LoginForm() {
         priority
       />
       <div className="flex flex-col items-center gap-2 text-center">
-        <h2 className="text-2xl font-bold tracking-tight">Sign in to Mohee</h2>
-        <p className="opacity-80 max-w-xs">
-          Enter your invited email address and we’ll send you a login link.
-        </p>
+        <h2 className="text-2xl font-bold tracking-tight">{heading}</h2>
+        <p className="opacity-80 max-w-xs">{helperText}</p>
       </div>
 
       <div className="flex flex-col w-full gap-2">
@@ -49,12 +63,28 @@ export default function LoginForm() {
       </div>
 
       <PrimaryButton type="submit" disabled={isPending}>
-        {isPending ? "Sending…" : "Send me a login link"}
+        {isPending ? "Sending…" : buttonLabel}
       </PrimaryButton>
 
       {!state?.error && state?.message && (
-        <p className="text-sm opacity-80 text-center">{state.message}</p>
+        <>
+          <p className="text-sm opacity-80 text-center">{state.message}</p>
+          <p className="text-xs opacity-50 text-center">
+            Nothing yet? Check your spam folder, or ask whoever invited you to
+            confirm which email they used.
+          </p>
+        </>
       )}
+
+      <p className="text-sm opacity-80 text-center">
+        {footerLabel}{" "}
+        <a
+          href={footerHref}
+          className="text-orange font-semibold underline underline-offset-4 hover:text-orange-deep"
+        >
+          {footerLinkLabel}
+        </a>
+      </p>
     </form>
   );
 }

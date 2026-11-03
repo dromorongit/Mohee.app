@@ -2,7 +2,12 @@ import { getOptionalUser } from "@/server/require-user"
 import { redirect } from "next/navigation"
 
 import PageShell from "@/components/page-shell"
-import LoginForm from "./login-form"
+import LoginForm from "@/components/login-form"
+
+export const metadata = {
+  title: "Log in to Mohee",
+  description: "A welcoming place for students and creators.",
+}
 
 export default async function LoginPage() {
   const user = await getOptionalUser()
@@ -11,7 +16,14 @@ export default async function LoginPage() {
   }
   return (
     <PageShell>
-      <LoginForm />
+      <LoginForm
+        buttonLabel="Send me a login link"
+        heading="Welcome back"
+        helperText="Enter your email and we’ll send you a login link."
+        footerLabel="New to Mohee?"
+        footerLinkLabel="Join"
+        footerHref="/join"
+      />
     </PageShell>
   );
 }

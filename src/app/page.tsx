@@ -4,6 +4,12 @@ import Image from "next/image"
 
 import PageShell from "@/components/page-shell"
 import { PrimaryButton } from "@/components/primary-button"
+import { SecondaryButton } from "@/components/secondary-button"
+
+export const metadata = {
+  title: "Mohee",
+  description: "A welcoming place for students and creators.",
+}
 
 export default async function Home() {
   const user = await getOptionalUser()
@@ -32,9 +38,14 @@ export default async function Home() {
         <p className="text-xs opacity-50">
           Mohee means Welcome.
         </p>
-        <a href="/login" className="w-full">
-          <PrimaryButton>Log in</PrimaryButton>
-        </a>
+        <div className="flex flex-col w-full gap-4">
+          <a href="/join" className="w-full">
+            <PrimaryButton>Join Mohee</PrimaryButton>
+          </a>
+          <a href="/login" className="w-full">
+            <SecondaryButton>Log in</SecondaryButton>
+          </a>
+        </div>
       </div>
     </PageShell>
   );
