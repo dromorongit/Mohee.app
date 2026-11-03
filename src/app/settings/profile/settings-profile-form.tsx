@@ -4,6 +4,7 @@ import { useActionState } from "react"
 
 import { updateProfile } from "./actions"
 import { Avatar } from "@/components/avatar"
+import { AvatarUploader } from "@/components/avatar-uploader"
 import { PrimaryButton } from "@/components/primary-button"
 
 type Initial = {
@@ -12,6 +13,7 @@ type Initial = {
   userType: "student" | "creator"
   bio: string
   school: string
+  profileImageUrl: string
 }
 
 export default function SettingsProfileForm({ initial }: { initial: Initial }) {
@@ -23,6 +25,13 @@ export default function SettingsProfileForm({ initial }: { initial: Initial }) {
         <Avatar
           username={initial.username}
           displayName={initial.displayName ?? undefined}
+          size={88}
+          imageUrl={initial.profileImageUrl ?? undefined}
+        />
+        <AvatarUploader
+          imageUrl={initial.profileImageUrl ?? undefined}
+          displayName={initial.displayName ?? undefined}
+          username={initial.username}
           size={88}
         />
         <h1 className="text-2xl font-bold tracking-tight">Edit profile</h1>

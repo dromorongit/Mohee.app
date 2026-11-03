@@ -45,6 +45,7 @@ export default async function ProfilePage({
           username={user.username ?? undefined}
           displayName={user.displayName ?? undefined}
           size={88}
+          imageUrl={user.profileImageUrl ?? undefined}
         />
         <h1 className="text-2xl font-bold tracking-tight">
           {user.displayName ?? user.username}

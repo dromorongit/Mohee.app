@@ -3,6 +3,7 @@
 import { useActionState, useState } from "react"
 
 import { completeOnboarding } from "./actions"
+import { AvatarUploader } from "@/components/avatar-uploader"
 import { FormField } from "@/components/form-field"
 import { PrimaryButton } from "@/components/primary-button"
 
@@ -153,6 +154,20 @@ export default function OnboardingForm() {
           placeholder="Mohee University"
         />
       </FormField>
+
+      <div className="flex flex-col gap-1.5">
+        <label htmlFor="profile-photo" id="profile-photo-label" className="text-sm font-semibold leading-none">
+          Profile photo
+        </label>
+        <AvatarUploader
+          id="profile-photo"
+          aria-labelledby="profile-photo-label"
+          size={88}
+        />
+        <p id="profile-photo-helper" className="text-xs opacity-75">
+          Optional. You can skip this and add a photo later.
+        </p>
+      </div>
 
       <PrimaryButton type="submit" disabled={isPending}>
         {isPending ? "Joining…" : "Join Mohee"}

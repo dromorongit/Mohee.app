@@ -11,7 +11,14 @@ export default async function SettingsProfilePage() {
 
   const current = await prisma.user.findUnique({
     where: { id: user.id },
-    select: { username: true, displayName: true, userType: true, bio: true, school: true },
+    select: {
+      username: true,
+      displayName: true,
+      userType: true,
+      bio: true,
+      school: true,
+      profileImageUrl: true,
+    },
   })
 
   if (!current || !current.username) {
@@ -27,6 +34,7 @@ export default async function SettingsProfilePage() {
           userType: current.userType === "CREATOR" ? "creator" : "student",
           bio: current.bio ?? "",
           school: current.school ?? "",
+          profileImageUrl: current.profileImageUrl ?? "",
         }}
       />
     </PageShell>

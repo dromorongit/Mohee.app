@@ -1,4 +1,6 @@
-import Image from "next/image"
+"use client"
+
+import { useState } from "react"
 
 const AVATAR_COLORS = ["#FF8A1F", "#FF6A00", "#7DBDEB", "#FCAF8F"]
 
@@ -29,6 +31,9 @@ export function Avatar({
   }
   const color = AVATAR_COLORS[Math.abs(hash) % AVATAR_COLORS.length]
 
+  const [imageFailed, setImageFailed] = useState(false)
+  const showImage = Boolean(imageUrl) && !imageFailed
+
   return (
     <div
       className={`flex items-center justify-center rounded-full text-ink font-semibold ${className ?? ""}`}
@@ -40,13 +45,16 @@ export function Avatar({
         backgroundColor: color,
       }}
     >
-      {imageUrl ? (
-        <Image
+      {showImage ? (
+        <img
           src={imageUrl}
-          alt=""
-          fill
-          className="rounded-full object-cover"
-          sizes={`${size}px`}
+          alt={name}
+          width={size}
+          height={size}
+          loading="lazy"
+          decoding="async"
+          className="w-full h-full rounded-full object-cover"
+          onError={() => setImageFailed(true)}
         />
       ) : (
         initials

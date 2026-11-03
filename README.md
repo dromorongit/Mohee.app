@@ -103,3 +103,26 @@ Flow:
 - ESLint
 - Nunito (Google font, via next/font)
 - [Auth.js v5](https://authjs.dev) (next-auth@beta) with [@auth/prisma-adapter](https://authjs.dev/reference/adapter/prisma) and Nodemailer
+
+## Image storage
+
+Profile photos are stored in a private S3-compatible bucket (e.g. Cloudflare R2) and served only through the app's `/api/images` route — the bucket is never exposed publicly, and no credentials or signed URLs reach the client.
+
+### Environment variables
+
+Set these in `.env` (gitignored — never commit secrets):
+
+- `STORAGE_ENDPOINT` — S3-compatible endpoint, e.g. `https://<account>.r2.cloudflarestorage.com`
+- `STORAGE_BUCKET` — bucket name used for avatar storage
+- `STORAGE_REGION` — region passed to the S3 client; defaults to `auto` (omit to use the default)
+- `STORAGE_ACCESS_KEY` — access key for the storage bucket
+- `STORAGE_SECRET_KEY` — secret key for the storage bucket
+- `STORAGE_FORCE_PATH_STYLE` — set to `true` for providers that require path-style URLs; defaults to `false`
+
+### Verify storage
+
+```bash
+npm run storage:check
+```
+
+This uploads a tiny test object to the bucket, reads it back, deletes it, and prints `OK` or a clear error. No credentials are printed.
