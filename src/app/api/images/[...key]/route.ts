@@ -50,6 +50,7 @@ export async function GET(
     if (isNotFoundError(error)) {
       return new Response(null, { status: 404 })
     }
+    console.error("Failed to fetch image:", error instanceof Error ? error.message : String(error))
     return new Response(null, { status: 500 })
   }
 

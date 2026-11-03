@@ -8,22 +8,40 @@ const REQUIRED_VARS = [
   "STORAGE_SECRET_KEY",
 ]
 
-const missing = REQUIRED_VARS.filter((name) => !process.env[name]?.trim())
-if (missing.length > 0) {
-  throw new Error(`Incomplete storage configuration: set ${missing.join(", ")}.`)
+type StorageConfig = {
+  bucket: string
+  client: S3Client
 }
 
-export const STORAGE_BUCKET = process.env.STORAGE_BUCKET!
+let cachedConfig: StorageConfig | null = null
 
-export const s3 = new S3Client({
-  endpoint: process.env.STORAGE_ENDPOINT,
-  region: process.env.STORAGE_REGION ?? "auto",
-  credentials: {
-    accessKeyId: process.env.STORAGE_ACCESS_KEY!,
-    secretAccessKey: process.env.STORAGE_SECRET_KEY!,
-  } as AwsCredentialIdentity,
-  forcePathStyle: process.env.STORAGE_FORCE_PATH_STYLE === "true",
-})
+function getStorageConfig(): StorageConfig {
+  if (cachedConfig) {
+    return cachedConfig
+  }
+
+  const missing = REQUIRED_VARS.filter((name) => !process.env[name]?.trim())
+  if (missing.length > 0) {
+    throw new Error(`Incomplete storage configuration: set ${missing.join(", ")}.`)
+  }
+
+  const client = new S3Client({
+    endpoint: process.env.STORAGE_ENDPOINT!,
+    region: process.env.STORAGE_REGION ?? "auto",
+    credentials: {
+      accessKeyId: process.env.STORAGE_ACCESS_KEY!,
+      secretAccessKey: process.env.STORAGE_SECRET_KEY!,
+    } as AwsCredentialIdentity,
+    forcePathStyle: process.env.STORAGE_FORCE_PATH_STYLE === "true",
+  })
+
+  cachedConfig = {
+    bucket: process.env.STORAGE_BUCKET!,
+    client,
+  }
+
+  return cachedConfig
+}
 
 export type StorageObject = {
   body: NodeJS.ReadableStream
@@ -36,9 +54,10 @@ export async function putObject(
   body: Buffer,
   contentType: string,
 ): Promise<void> {
-  await s3.send(
+  const { bucket, client } = getStorageConfig()
+  await client.send(
     new PutObjectCommand({
-      Bucket: STORAGE_BUCKET,
+      Bucket: bucket,
       Key: key,
       Body: body,
       ContentType: contentType,
@@ -47,9 +66,10 @@ export async function putObject(
 }
 
 export async function getObject(key: string): Promise<StorageObject> {
-  const response = await s3.send(
+  const { bucket, client } = getStorageConfig()
+  const response = await client.send(
     new GetObjectCommand({
-      Bucket: STORAGE_BUCKET,
+      Bucket: bucket,
       Key: key,
     }),
   )
@@ -62,9 +82,10 @@ export async function getObject(key: string): Promise<StorageObject> {
 }
 
 export async function deleteObject(key: string): Promise<void> {
-  await s3.send(
+  const { bucket, client } = getStorageConfig()
+  await client.send(
     new DeleteObjectCommand({
-      Bucket: STORAGE_BUCKET,
+      Bucket: bucket,
       Key: key,
     }),
   )

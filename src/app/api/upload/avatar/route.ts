@@ -104,7 +104,8 @@ export async function POST(req: Request): Promise<Response> {
 
   try {
     await putObject(key, processed, "image/webp")
-  } catch {
+  } catch (error) {
+    console.error("Failed to upload avatar:", error instanceof Error ? error.message : String(error))
     return errorResponse("We couldn't save your photo. Try again.", 500)
   }
 
