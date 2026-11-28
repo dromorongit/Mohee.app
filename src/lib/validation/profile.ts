@@ -3,6 +3,7 @@ import { z } from "zod"
 export const RESERVED_USERNAMES = [
   "admin",
   "administrator",
+  "mundie",
   "mohee",
   "support",
   "help",
