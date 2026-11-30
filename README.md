@@ -1,6 +1,6 @@
-# Mohee.app
+# Mundie.app
 
-Mohee — brand scaffold with Next.js (App Router, TypeScript, Tailwind).
+Mundie — brand scaffold with Next.js (App Router, TypeScript, Tailwind).
 
 ## Install
 
@@ -86,7 +86,7 @@ Auth.js v5 (`next-auth@beta`) with the Nodemailer provider handles magic-link au
 - `AUTH_SECRET` — required in production; signs session cookies and verification tokens. Generate with `openssl rand -base64 32`.
 - `AUTH_URL` — public URL of the app, used in magic-link callbacks (e.g. `http://localhost:3000`).
 - `EMAIL_SERVER` — SMTP connection string (e.g. `smtp://user:pass@host:port`). Leave empty in development to print magic links to the terminal instead of sending.
-- `EMAIL_FROM` — "From" address for magic-link emails (e.g. `Mohee <no-reply@mohee.app>`).
+- `EMAIL_FROM` — "From" address for magic-link emails (e.g. `Mundie <no-reply@Mundie.app>`).
 - `ADMIN_EMAIL` — the admin's email; the first user created with this email gets `is_admin` set to true.
 
 Flow:

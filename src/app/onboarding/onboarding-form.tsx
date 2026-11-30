@@ -15,7 +15,7 @@ export default function OnboardingForm() {
     <form action={formAction} className="w-full space-y-4">
       <div className="flex flex-col items-center gap-2 text-center">
         <h1 className="text-2xl font-bold tracking-tight">
-          Welcome to Mohee. Let&apos;s set up your profile.
+          Welcome to Mundie. Let&apos;s set up your profile.
         </h1>
         <p className="text-sm opacity-80 max-w-xs">
           A few details so people can find you.
@@ -151,7 +151,7 @@ export default function OnboardingForm() {
           autoComplete="organization"
           maxLength={80}
           className="w-full min-h-[48px] rounded-full border border-ink/20 bg-background text-ink px-4 text-base placeholder:text-ink/40 focus:outline-none focus:ring-2 focus:ring-orange"
-          placeholder="Mohee University"
+          placeholder="Mundie University"
         />
       </FormField>
 
@@ -170,7 +170,7 @@ export default function OnboardingForm() {
       </div>
 
       <PrimaryButton type="submit" disabled={isPending}>
-        {isPending ? "Joining…" : "Join Mohee"}
+        {isPending ? "Joining…" : "Join Mundie"}
       </PrimaryButton>
     </form>
   );

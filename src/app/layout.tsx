@@ -9,7 +9,7 @@ const nunito = Nunito({
 });
 
 export const metadata: Metadata = {
-  title: "Mohee",
+  title: "Mundie",
   description: "A welcoming place for students and creators.",
   icons: [
     { rel: "icon", url: "/icon.png" },

@@ -5,7 +5,7 @@ import PageShell from "@/components/page-shell"
 import LoginForm from "@/components/login-form"
 
 export const metadata = {
-  title: "Log in to Mohee",
+  title: "Log in to Mundie",
   description: "A welcoming place for students and creators.",
 }
 
@@ -20,7 +20,7 @@ export default async function LoginPage() {
         buttonLabel="Send me a login link"
         heading="Welcome back"
         helperText="Enter your email and we’ll send you a login link."
-        footerLabel="New to Mohee?"
+        footerLabel="New to Mundie?"
         footerLinkLabel="Join"
         footerHref="/join"
       />

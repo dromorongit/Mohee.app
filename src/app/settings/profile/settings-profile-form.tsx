@@ -151,7 +151,7 @@ export default function SettingsProfileForm({ initial }: { initial: Initial }) {
           aria-labelledby="school-label"
           aria-describedby={state?.fieldErrors?.school ? "school-error" : undefined}
           className="w-full min-h-[48px] rounded-full border border-ink/20 bg-background text-ink px-4 text-base placeholder:text-ink/40 focus:outline-none focus:ring-2 focus:ring-orange"
-          placeholder="Mohee University"
+          placeholder="Mundie University"
         />
         {state?.fieldErrors?.school && (
           <p id="school-error" className="text-sm text-error" role="alert">

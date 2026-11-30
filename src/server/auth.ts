@@ -45,7 +45,7 @@ export const authConfig: NextAuthConfig = {
       maxAge: LINK_MAX_AGE_SECONDS,
       sendVerificationRequest: async ({ identifier, url }) => {
         if (isDev && !hasEmailServer) {
-          console.log(`[Mohee dev] Magic link for ${identifier}: ${url}`)
+          console.log(`[Mundie dev] Magic link for ${identifier}: ${url}`)
           return
         }
         if (!transporter) {
@@ -54,7 +54,7 @@ export const authConfig: NextAuthConfig = {
         await transporter.sendMail({
           from: process.env.EMAIL_FROM,
           to: identifier,
-          subject: "Your Mohee login link",
+          subject: "Your Mundie login link",
           text: emailText(identifier, url),
           html: emailHtml(identifier, url),
         })
@@ -126,13 +126,13 @@ function emailText(identifier: string, url: string): string {
   return [
     `Hi ${identifier},`,
     "",
-    "Here is your Mohee login link:",
+    "Here is your Mundie login link:",
     url,
     "",
     "It works for 15 minutes. After that, it expires and can no longer be used.",
     "If you didn’t ask for this link, you can safely ignore this email.",
     "",
-    "— Mohee",
+    "— Mundie",
   ].join("\n")
 }
 
@@ -147,18 +147,18 @@ function emailHtml(identifier: string, url: string): string {
           <table width="100%" style="max-width:480px;background:#ffffff;border-radius:16px;overflow:hidden;" cellpadding="0" cellspacing="0" role="presentation">
             <tr>
               <td align="center" style="background:#FF8A1F;padding:24px 16px;">
-                <h1 style="margin:0;font-size:24px;color:#ffffff;">Mohee</h1>
+                <h1 style="margin:0;font-size:24px;color:#ffffff;">Mundie</h1>
               </td>
             </tr>
             <tr>
               <td style="padding:24px 24px 8px;color:#2B2B2B;font-size:16px;line-height:1.5;">
                 <p style="margin:0 0 12px;">Hi ${identifier},</p>
-                <p style="margin:0 0 16px;">Tap the button below to sign in to Mohee:</p>
+                <p style="margin:0 0 16px;">Tap the button below to sign in to Mundie:</p>
               </td>
             </tr>
             <tr>
               <td align="center" style="padding:8px 24px 24px;">
-                <a href="${url}" style="display:inline-block;background:#FF8A1F;color:#ffffff;text-decoration:none;border-radius:8px;font-weight:700;font-size:16px;padding:14px 28px;">Sign in to Mohee</a>
+                <a href="${url}" style="display:inline-block;background:#FF8A1F;color:#ffffff;text-decoration:none;border-radius:8px;font-weight:700;font-size:16px;padding:14px 28px;">Sign in to Mundie</a>
               </td>
             </tr>
             <tr>

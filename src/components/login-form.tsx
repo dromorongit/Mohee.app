@@ -31,8 +31,8 @@ export default function LoginForm({
   return (
     <form action={formAction} className="w-full space-y-4">
       <Image
-        src="/brand/moheeapplogo.png"
-        alt="Mohee logo"
+        src="/brand/Mundieapplogo.png"
+        alt="Mundie logo"
         width={72}
         height={72}
         className="mx-auto rounded-full"
