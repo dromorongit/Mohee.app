@@ -4,6 +4,7 @@ import { useActionState } from "react"
 import Image from "next/image"
 
 import { loginFormAction } from "@/app/login/actions"
+import { BRAND_LOGO_SRC } from "@/lib/brand"
 import { PrimaryButton } from "@/components/primary-button"
 
 export interface LoginFormProps {
@@ -31,7 +32,7 @@ export default function LoginForm({
   return (
     <form action={formAction} className="w-full space-y-4">
       <Image
-        src="/brand/Mundieapplogo.png"
+        src={BRAND_LOGO_SRC}
         alt="Mundie logo"
         width={72}
         height={72}

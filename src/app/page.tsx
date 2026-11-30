@@ -5,7 +5,7 @@ import Image from "next/image"
 import PageShell from "@/components/page-shell"
 import { PrimaryButton } from "@/components/primary-button"
 import { SecondaryButton } from "@/components/secondary-button"
-import { BRAND_NAME, BRAND_TAGLINE, BRAND_MEANING } from "@/lib/brand"
+import { BRAND_NAME, BRAND_TAGLINE, BRAND_MEANING, BRAND_LOGO_SRC } from "@/lib/brand"
 
 export const metadata = {
   title: BRAND_NAME,
@@ -22,7 +22,7 @@ export default async function Home() {
     <PageShell>
       <div className="flex flex-col items-center gap-6 text-center">
         <Image
-          src="/brand/moheeapplogo.png"
+          src={BRAND_LOGO_SRC}
           alt={`${BRAND_NAME} logo`}
           width={120}
           height={120}
