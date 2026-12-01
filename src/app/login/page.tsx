@@ -17,12 +17,12 @@ export default async function LoginPage() {
   return (
     <PageShell>
       <LoginForm
-        buttonLabel="Send me a login link"
         heading="Welcome back"
-        helperText="Enter your email and we’ll send you a login link."
+        helperText="Enter your email and password to sign in."
+        buttonLabel="Log in"
         footerLabel="New to Mundie?"
-        footerLinkLabel="Join"
-        footerHref="/join"
+        footerLinkLabel="Create an account"
+        footerHref="/register"
       />
     </PageShell>
   );

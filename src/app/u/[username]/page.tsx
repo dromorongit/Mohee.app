@@ -10,7 +10,7 @@ import { PrimaryButton } from "@/components/primary-button"
 export default async function ProfilePage({
   params,
 }: {
-  params: Promise<{ username: string }> | { username: string }
+  params: Promise<{ username: string }>
 }) {
   const { username } = await params
   const normalized = String(username ?? "").trim().toLowerCase()

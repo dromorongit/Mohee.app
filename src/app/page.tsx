@@ -40,7 +40,7 @@ export default async function Home() {
           {BRAND_MEANING}
         </p>
         <div className="flex flex-col w-full gap-4">
-          <a href="/join" className="w-full">
+          <a href="/register" className="w-full">
             <PrimaryButton>Join {BRAND_NAME}</PrimaryButton>
           </a>
           <a href="/login" className="w-full">

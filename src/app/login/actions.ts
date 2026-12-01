@@ -1,60 +1,55 @@
 "use server"
 
-import { prisma } from "@/server/db"
 import { signIn } from "@/server/auth"
+import { AuthError } from "next-auth"
+import { redirect } from "next/navigation"
+import { headers } from "next/headers"
+
+import { loginSchema } from "@/lib/validation/auth"
+import { clientIP, clearLoginFailures, loginRateLimit } from "@/server/rate-limit"
 
 export type LoginResult = {
   message: string
   error?: boolean
 }
 
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-const THROTTLE_MS = 60 * 1000
-
-const requests = new Map<string, number>()
-
-const GENERIC_MESSAGE =
-  "Check your email. If this email is invited, a link is on its way. It works for 15 minutes."
-
-export async function requestLoginLink(
-  email: string,
-): Promise<LoginResult> {
-  const normalized = email.trim().toLowerCase()
-  const now = Date.now()
-
-  if (!EMAIL_REGEX.test(normalized)) {
-    return { message: "Please enter a valid email address.", error: true }
-  }
-
-  const last = requests.get(normalized)
-  if (last !== undefined && now - last < THROTTLE_MS) {
-    return {
-      message: "Please wait a moment before requesting another link.",
-      error: true,
-    }
-  }
-  requests.set(normalized, now)
-
-  const allowed = await prisma.allowedEmail.findUnique({
-    where: { email: normalized },
-  })
-  if (!allowed) {
-    return { message: GENERIC_MESSAGE }
-  }
-
-  await signIn("nodemailer", {
-    email: normalized,
-    redirect: false,
-    callbackUrl: "/home",
-  })
-
-  return { message: GENERIC_MESSAGE }
-}
+const GENERIC_MESSAGE = "Email or password is incorrect."
 
 export async function loginFormAction(
   _prev: LoginResult | null,
   formData: FormData,
 ): Promise<LoginResult> {
-  const email = formData.get("email")
-  return requestLoginLink(typeof email === "string" ? email : "")
+  const headersList = await headers()
+  const ip = clientIP(headersList)
+  const emailEntry = formData.get("email")
+  const emailRaw = typeof emailEntry === "string" ? emailEntry : ""
+  const email = emailRaw.trim().toLowerCase()
+  const passwordEntry = formData.get("password")
+  const passwordRaw = typeof passwordEntry === "string" ? passwordEntry : ""
+
+  const limited = loginRateLimit(ip, email)
+  if (!limited.allowed) {
+    return { message: limited.message, error: true }
+  }
+
+  const parsed = loginSchema.safeParse({ email, password: passwordRaw })
+  if (!parsed.success) {
+    return { message: GENERIC_MESSAGE, error: true }
+  }
+
+  try {
+    await signIn("credentials", {
+      email: parsed.data.email,
+      password: parsed.data.password,
+      redirect: false,
+    })
+  } catch (error) {
+    if (error instanceof AuthError) {
+      return { message: GENERIC_MESSAGE, error: true }
+    }
+    throw error
+  }
+
+  clearLoginFailures(ip, parsed.data.email)
+  redirect("/home")
 }

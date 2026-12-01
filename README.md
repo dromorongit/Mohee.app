@@ -45,7 +45,7 @@ Open the Railway dashboard, select your PostgreSQL service, go to **Connect**, a
 ### Setup
 
 1. Copy `.env.example` to `.env` (gitignored — never commit secrets).
-2. Set `DATABASE_URL` from Railway, plus `ADMIN_EMAIL` (required) and optional `TESTER_EMAILS` (comma-separated).
+2. Set `DATABASE_URL` from Railway. `AUTH_SECRET` is required to sign session cookies; `REGISTRATION_OPEN` defaults to `true`.
 3. Install dependencies and generate the Prisma Client:
 
 ```bash
@@ -53,47 +53,60 @@ npm install
 npm run db:generate
 ```
 
+4. Apply the schema change that adds the password hash column to `users`:
+
+```bash
+npx prisma migrate dev --name add_password_hash
+```
+
+5. (Optional) Create the first admin user:
+
+```bash
+npm run user:create-admin
+```
+
 ### Commands
 
 ```bash
-# Create the first migration (without applying):
-npx prisma migrate dev --create-only --name init
-
-# Append any manual SQL (e.g. CHECK constraints) to the generated migration.sql, then apply:
+# Apply migrations:
 npx prisma migrate dev
 # (shortcut: npm run db:migrate)
 
+# Create the first admin or promote an existing user to admin (prompts for email and password, never as arguments):
+npm run user:create-admin
+
+# Reset a user's password (prompts for email and password):
+npm run user:set-password
+
 # Open Prisma Studio
 npm run db:studio
-
-# Seed allowed_emails from ADMIN_EMAIL / TESTER_EMAILS
-npm run db:seed
 
 # Regenerate Prisma Client after schema changes
 npm run db:generate
 ```
 
-The seed script reads `ADMIN_EMAIL` and `TESTER_EMAILS` from `.env`, lowercases and trims them, and upserts each into `allowed_emails`.
+The `prisma/seed.ts` script is left in place but is no longer needed: the `allowed_emails` table is unused, and nobody becomes admin by registering.
 
-## Environment
+## Authentication
 
-Copy `.env.example` to `.env` and fill in placeholders as needed. `.env` is gitignored — never commit secrets.
+Anyone can register at `/register` with an email and password, unless `REGISTRATION_OPEN` is set to `"false"`. New accounts are signed in automatically and sent to onboarding.
 
-### Auth (magic-link login)
+- `AUTH_SECRET` — required in production; signs session cookies. Generate with `openssl rand -base64 32`.
+- `AUTH_URL` — public URL of the app, used in auth callbacks (e.g. `http://localhost:3000`).
+- `REGISTRATION_OPEN` — set to `"false"` to close sign-ups. Any other value (or unset) keeps registration open.
 
-Auth.js v5 (`next-auth@beta`) with the Nodemailer provider handles magic-link authentication:
+Admins:
 
-- `AUTH_SECRET` — required in production; signs session cookies and verification tokens. Generate with `openssl rand -base64 32`.
-- `AUTH_URL` — public URL of the app, used in magic-link callbacks (e.g. `http://localhost:3000`).
-- `EMAIL_SERVER` — SMTP connection string (e.g. `smtp://user:pass@host:port`). Leave empty in development to print magic links to the terminal instead of sending.
-- `EMAIL_FROM` — "From" address for magic-link emails (e.g. `Mundie <no-reply@Mundie.app>`).
-- `ADMIN_EMAIL` — the admin's email; the first user created with this email gets `is_admin` set to true.
+- `npm run user:create-admin` — prompts for an email and a password using hidden input (never as command-line arguments), validates both, hashes the password with bcrypt, and creates the user as an admin or promotes an existing user to admin.
+- `npm run user:set-password` — prompts for an email and a password, requires the user to exist, and only updates their password hash.
+
+Passwords are stored only as bcrypt hashes (cost 12). Email verification and password reset by email are not built yet.
 
 Flow:
-1. Invite an email by adding it to `allowed_emails` (seed script upserts `ADMIN_EMAIL` and `TESTER_EMAILS`).
-2. The user enters their email on `/login`; if it is on the allowlist, a signed magic link (valid 15 minutes) is emailed.
-3. Clicking the link signs the user in and creates their account on first use.
-4. `/home` and `/onboarding` are protected; suspended users (`is_active = false`) cannot sign in and existing sessions stop working.
+
+1. The user registers at `/register` and is signed in automatically.
+2. `/home` redirects to `/onboarding` until onboarding is complete.
+3. Suspended users (`is_active = false`) cannot sign in, and existing sessions stop working on the next request.
 
 ## Tech
 
@@ -102,7 +115,8 @@ Flow:
 - Tailwind CSS v4
 - ESLint
 - Nunito (Google font, via next/font)
-- [Auth.js v5](https://authjs.dev) (next-auth@beta) with [@auth/prisma-adapter](https://authjs.dev/reference/adapter/prisma) and Nodemailer
+- [Auth.js v5](https://authjs.dev) (next-auth@beta) with the Credentials provider and JWT sessions
+- Prisma (v7) with PostgreSQL
 
 ## Image storage
 
