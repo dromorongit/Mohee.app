@@ -1,25 +1,13 @@
-import { createInterface } from "readline"
-
-export function askVisible(label: string): Promise<string> {
-  return new Promise((resolve) => {
-    process.stdout.write(label)
-    const rl = createInterface({
-      input: process.stdin,
-      output: process.stdout,
-    })
-    rl.on("line", (line) => {
-      rl.close()
-      resolve(line.trim())
-    })
-  })
-}
-
-export function askHidden(label: string): Promise<string> {
+function readLine(echo: boolean, label: string): Promise<string> {
   return new Promise((resolve) => {
     const stdin = process.stdin
-    if (!stdin.isTTY) {
-      process.stdout.write("Run this command in an interactive terminal\n")
-      process.exit(1)
+
+    // Reset any previous input state before starting this prompt.
+    stdin.removeAllListeners("data")
+    try {
+      stdin.setRawMode(false)
+    } catch {
+      // Best effort.
     }
 
     process.stdout.write(label)
@@ -49,7 +37,7 @@ export function askHidden(label: string): Promise<string> {
           return
         }
         if (char === "\u0003") {
-          process.stdout.write("\n")
+          process.stdout.write("^C\n")
           process.exit(130)
         }
         if (char === "\b" || char === "\u007f") {
@@ -61,10 +49,21 @@ export function askHidden(label: string): Promise<string> {
         }
         if (char < " " || char > "~") continue
         buf += char
+        if (echo) {
+          process.stdout.write(char)
+        }
       }
     }
 
     stdin.setRawMode(true)
     stdin.on("data", onData)
   })
+}
+
+export function askVisible(label: string): Promise<string> {
+  return readLine(true, label)
+}
+
+export function askHidden(label: string): Promise<string> {
+  return readLine(false, label)
 }

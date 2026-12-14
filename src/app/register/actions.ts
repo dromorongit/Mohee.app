@@ -8,6 +8,7 @@ import { headers } from "next/headers"
 import { prisma } from "@/server/db"
 import { hashPassword } from "@/server/password"
 import { authSchema } from "@/lib/validation/auth"
+import { TERMS_VERSION } from "@/lib/config"
 import {
   clientIP,
   recordSignupAttempt,
@@ -17,7 +18,7 @@ import {
 export type RegisterResult = {
   message: string
   error?: boolean
-  fieldErrors?: { email?: string[]; password?: string[] }
+  fieldErrors?: { email?: string[]; password?: string[]; terms?: string[] }
 }
 
 const ALREADY_EXISTS_MESSAGE =
@@ -25,6 +26,9 @@ const ALREADY_EXISTS_MESSAGE =
 
 const CLOSED_MESSAGE =
   "Sign-ups are closed for now. Please check back soon."
+
+const TERMS_REQUIRED_MESSAGE =
+  "You must agree to the Terms, Community Guidelines and Privacy Policy before creating an account."
 
 const HONEYPOT_FIELD = "website"
 const TIMESTAMP_FIELD = "timestamp"
@@ -65,6 +69,16 @@ export async function registerFormAction(
     return { message: CLOSED_MESSAGE, error: true }
   }
 
+  const termsEntry = formData.get("terms")
+  const termsAccepted = termsEntry === "on"
+  if (!termsAccepted) {
+    return {
+      message: "",
+      error: true,
+      fieldErrors: { terms: [TERMS_REQUIRED_MESSAGE] },
+    }
+  }
+
   const parsed = authSchema.safeParse({
     email: emailRaw,
     password: passwordRaw,
@@ -96,6 +110,8 @@ export async function registerFormAction(
         passwordHash: await hashPassword(parsed.data.password),
         isAdmin: false,
         onboardingCompleted: false,
+        termsAcceptedAt: new Date(),
+        termsVersion: TERMS_VERSION,
       },
     })
   } catch (error) {

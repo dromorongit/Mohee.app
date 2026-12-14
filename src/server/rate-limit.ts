@@ -124,3 +124,25 @@ export function signupRateLimit(ip: string): {
 export function recordSignupAttempt(ip: string): void {
   record(signupAttemptsByIp, ip, SIGNUP_WINDOW_MS)
 }
+
+const POST_WINDOW_MS = 10 * 60 * 1000 // 10 minutes
+const POST_MAX_PER_USER = 10
+const POST_RATE_LIMIT_MESSAGE =
+  "You've created too many posts recently. Try again later."
+
+const postAttemptsByUser = new Map<string, Counter>()
+
+export function postRateLimit(userId: string): {
+  allowed: boolean
+  message: string
+} {
+  return {
+    allowed: countsOf(postAttemptsByUser, userId, POST_WINDOW_MS) <
+      POST_MAX_PER_USER,
+    message: POST_RATE_LIMIT_MESSAGE,
+  }
+}
+
+export function recordPostAttempt(userId: string): void {
+  record(postAttemptsByUser, userId, POST_WINDOW_MS)
+}

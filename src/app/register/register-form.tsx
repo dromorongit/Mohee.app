@@ -5,6 +5,7 @@ import Image from "next/image"
 
 import { registerFormAction } from "./actions"
 import { BRAND_LOGO_SRC } from "@/lib/brand"
+import { MIN_AGE } from "@/lib/config"
 import { PrimaryButton } from "@/components/primary-button"
 
 const HONEYPOT_FIELD = "website"
@@ -62,7 +63,7 @@ export default function RegisterForm({
         <p id="email-helper" className="text-xs opacity-60">
           We’ll use this email to sign you in.
         </p>
-        {state.error && (
+        {state.error && (state.fieldErrors?.email?.[0] || state.message) && (
           <p id="email-error" className="text-sm text-error">
             {state.fieldErrors?.email?.[0] ?? state.message}
           </p>
@@ -94,9 +95,57 @@ export default function RegisterForm({
             {showPassword ? "Hide" : "Show"}
           </button>
         </div>
-        {state.error && (
+        {state.error && (state.fieldErrors?.password?.[0] || state.message) && (
           <p id="password-error" className="text-sm text-error">
             {state.fieldErrors?.password?.[0] ?? state.message}
+          </p>
+        )}
+      </div>
+
+      <div className="flex flex-col w-full gap-2">
+        <label className="flex items-start gap-2 text-sm leading-6">
+          <input
+            id="terms"
+            name="terms"
+            type="checkbox"
+            value="on"
+            required
+            className="mt-0.5 shrink-0 h-4 w-4 rounded border border-ink/20 bg-background text-orange focus:ring-orange"
+            aria-required="true"
+          />
+          <span className="leading-none">
+            I am at least {MIN_AGE} years old and I agree to the{" "}
+            <a
+              href="/terms"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-orange font-semibold underline underline-offset-4 hover:text-orange-deep"
+            >
+              Terms
+            </a>{" "}
+            <a
+              href="/guidelines"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-orange font-semibold underline underline-offset-4 hover:text-orange-deep"
+            >
+              Community Guidelines
+            </a>{" "}
+            and{" "}
+            <a
+              href="/privacy"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-orange font-semibold underline underline-offset-4 hover:text-orange-deep"
+            >
+              Privacy Policy
+            </a>
+            .
+          </span>
+        </label>
+        {state.error && state.fieldErrors?.terms && (
+          <p id="terms-error" className="text-sm text-error" role="alert">
+            {state.fieldErrors.terms[0]}
           </p>
         )}
       </div>

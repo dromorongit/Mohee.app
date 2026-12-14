@@ -15,15 +15,20 @@ export default async function LoginPage() {
     redirect("/home")
   }
   return (
-    <PageShell>
-      <LoginForm
-        heading="Welcome back"
-        helperText="Enter your email and password to sign in."
-        buttonLabel="Log in"
-        footerLabel="New to Mundie?"
-        footerLinkLabel="Create an account"
-        footerHref="/register"
-      />
-    </PageShell>
+      <PageShell>
+        <LoginForm
+          heading="Welcome back"
+          helperText="Enter your email and password to sign in."
+          buttonLabel="Log in"
+          footerLabel="New to Mundie?"
+          footerLinkLabel="Create an account"
+          footerHref="/register"
+        />
+        <p className="text-xs opacity-60 mt-6">
+          <a href="/terms" className="underline underline-offset-4">Terms</a>{" "}
+          <a href="/guidelines" className="underline underline-offset-4">Community Guidelines</a>{" "}
+          <a href="/privacy" className="underline underline-offset-4">Privacy</a>
+        </p>
+      </PageShell>
   );
 }

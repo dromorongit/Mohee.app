@@ -47,6 +47,11 @@ export default async function Home() {
             <SecondaryButton>Log in</SecondaryButton>
           </a>
         </div>
+        <p className="text-xs opacity-60 mt-8">
+          <a href="/terms" className="underline underline-offset-4">Terms</a>{" "}
+          <a href="/guidelines" className="underline underline-offset-4">Community Guidelines</a>{" "}
+          <a href="/privacy" className="underline underline-offset-4">Privacy</a>
+        </p>
       </div>
     </PageShell>
   );

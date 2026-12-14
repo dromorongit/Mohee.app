@@ -64,12 +64,16 @@ export async function completeOnboarding(
       },
     })
   } catch (error) {
-    if (
-      error instanceof PrismaClientKnownRequestError &&
-      error.code === "P2002"
-    ) {
+    if (error instanceof PrismaClientKnownRequestError && error.code === "P2002") {
       const target = (error as { meta?: { target?: string[] } }).meta?.target
-      if (Array.isArray(target) && target.includes("username")) {
+      const isUsernameConflict =
+        !Array.isArray(target) ||
+        target.some(
+          (t) =>
+            String(t).includes("username") ||
+            String(t).includes("users_username_lower_key"),
+        )
+      if (isUsernameConflict) {
         return { formErrors: ["That username is taken. Try another."] }
       }
     }
