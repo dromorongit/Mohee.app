@@ -146,3 +146,25 @@ export function postRateLimit(userId: string): {
 export function recordPostAttempt(userId: string): void {
   record(postAttemptsByUser, userId, POST_WINDOW_MS)
 }
+
+const FOLLOW_WINDOW_MS = 10 * 60 * 1000 // 10 minutes
+const FOLLOW_MAX_PER_USER = 30
+const FOLLOW_RATE_LIMIT_MESSAGE =
+  "You've followed or unfollowed too many users recently. Try again later."
+
+const followAttemptsByUser = new Map<string, Counter>()
+
+export function followRateLimit(userId: string): {
+  allowed: boolean
+  message: string
+} {
+  return {
+    allowed: countsOf(followAttemptsByUser, userId, FOLLOW_WINDOW_MS) <
+      FOLLOW_MAX_PER_USER,
+    message: FOLLOW_RATE_LIMIT_MESSAGE,
+  }
+}
+
+export function recordFollowAttempt(userId: string): void {
+  record(followAttemptsByUser, userId, FOLLOW_WINDOW_MS)
+}

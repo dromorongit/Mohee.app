@@ -50,3 +50,68 @@ export async function getVisiblePost(
     select: postSelect,
   })
 }
+
+const FEED_PAGE_SIZE = 20
+
+export type FeedCursor = {
+  createdAt: Date
+  id: string
+}
+
+export type FeedResult = {
+  posts: Prisma.PostGetPayload<{ select: typeof postSelect }>[]
+  hasMore: boolean
+  nextCursor: FeedCursor | null
+}
+
+export async function getFeedPosts(
+  viewerId: string,
+  cursor?: FeedCursor,
+): Promise<FeedResult> {
+  const where: Prisma.PostWhereInput = {
+    AND: [
+      visiblePostsWhere(viewerId),
+      {
+        OR: [
+          { userId: viewerId },
+          {
+            user: {
+              followers: { some: { followerId: viewerId } },
+            },
+          },
+        ],
+      },
+      ...(cursor
+        ? [
+            {
+              OR: [
+                { createdAt: { lt: cursor.createdAt } },
+                { createdAt: cursor.createdAt, id: { lt: cursor.id } },
+              ],
+            },
+          ]
+        : []),
+    ],
+  }
+
+  const posts = await prisma.post.findMany({
+    where,
+    orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+    take: FEED_PAGE_SIZE + 1,
+    select: postSelect,
+  })
+
+  const hasMore = posts.length > FEED_PAGE_SIZE
+  const page = posts.slice(0, FEED_PAGE_SIZE)
+
+  return {
+    posts: page,
+    hasMore,
+    nextCursor: hasMore
+      ? {
+          createdAt: page[FEED_PAGE_SIZE - 1].createdAt,
+          id: page[FEED_PAGE_SIZE - 1].id,
+        }
+      : null,
+  }
+}
