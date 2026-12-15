@@ -2,10 +2,10 @@ import { auth } from "@/server/auth"
 import { getObject } from "@/server/storage"
 import { Readable } from "stream"
 
-const ALLOWED_PREFIX = "avatars/"
+const ALLOWED_PREFIXES = ["avatars/", "covers/"]
 
 function isInvalidKey(key: string): boolean {
-  if (!key.startsWith(ALLOWED_PREFIX)) return true
+  if (!ALLOWED_PREFIXES.some((prefix) => key.startsWith(prefix))) return true
   if (key.includes("..")) return true
   if (key.split("/").some((segment) => segment === "")) return true
   return false

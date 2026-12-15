@@ -38,6 +38,7 @@ model User {
   bio               String?      @map("bio")
   school            String?      @map("school")
   profileImageUrl   String?      @map("profile_image_url")
+  coverImageUrl     String?      @map("cover_image_url")
   isActive          Boolean      @default(true) @map("is_active")
   isAdmin           Boolean      @default(false) @map("is_admin")
   onboardingCompleted Boolean   @default(false) @map("onboarding_completed")
