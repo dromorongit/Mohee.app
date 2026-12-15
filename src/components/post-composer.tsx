@@ -115,7 +115,11 @@ export function PostComposer() {
             <p className="text-xs opacity-75 text-right">{remaining}/{MAX_TEXT_LENGTH}</p>
           )}
         </div>
-        <PrimaryButton type="submit" disabled={isPending || text.length === 0}>
+        <PrimaryButton
+          type="submit"
+          disabled={isPending || text.length === 0}
+          style={{ width: "auto" }}
+        >
           {isPending ? "Posting…" : "Send"}
         </PrimaryButton>
       </div>
