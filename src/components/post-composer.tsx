@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation"
 
 import { createPost, type CreatePostState } from "@/app/posts/actions"
 import { Avatar } from "@/components/avatar"
+import { FaImage, FaPaperPlane, FaPlayCircle, FaSmile } from "react-icons/fa"
 
 const MAX_TEXT_LENGTH = 1000
 const MAX_CLIENT_FILE_BYTES = 5 * 1024 * 1024
@@ -142,19 +143,7 @@ const PostComposer = forwardRef<ComposerHandle, unknown>(function PostComposer(_
           {isPending ? (
             <span className="sr-only">Posting…</span>
           ) : (
-            <svg
-              width="18"
-              height="18"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="text-ink"
-              aria-hidden="true"
-            >
-              <path d="M5 5l12 7-12 7z" />
-            </svg>
+            <FaPaperPlane size={18} className="text-ink" aria-hidden="true" />
           )}
         </button>
       </div>
@@ -184,20 +173,7 @@ const PostComposer = forwardRef<ComposerHandle, unknown>(function PostComposer(_
           className="flex-1 flex flex-col items-center gap-1 px-2 py-2 text-xs font-semibold text-orange hover:text-orange/90 disabled:opacity-60 disabled:cursor-not-allowed"
           aria-label="Add photo"
         >
-          <svg
-            width="16"
-            height="16"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="text-orange"
-            aria-hidden="true"
-          >
-            <rect width="18" height="18" x="1" y="1" rx="2" ry="2" />
-            <circle cx="8" cy="9" r="3" />
-          </svg>
+          <FaImage size={16} className="text-orange" aria-hidden="true" />
           <span>Photo</span>
         </button>
         <input
@@ -214,19 +190,7 @@ const PostComposer = forwardRef<ComposerHandle, unknown>(function PostComposer(_
           className="flex-1 flex flex-col items-center gap-1 px-2 py-2 border-l border-ink/10 text-xs font-semibold text-sky disabled:opacity-60 disabled:cursor-not-allowed"
           aria-label="Add video"
         >
-          <svg
-            width="16"
-            height="16"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="text-sky"
-            aria-hidden="true"
-          >
-            <polygon points="5 3 19 12 5 21" />
-          </svg>
+          <FaPlayCircle size={16} className="text-sky" aria-hidden="true" />
           <span>Video</span>
         </button>
         <button
@@ -235,20 +199,7 @@ const PostComposer = forwardRef<ComposerHandle, unknown>(function PostComposer(_
           className="flex-1 flex flex-col items-center gap-1 px-2 py-2 border-l border-ink/10 text-xs font-semibold text-peach disabled:opacity-60 disabled:cursor-not-allowed"
           aria-label="Add feeling"
         >
-          <svg
-            width="16"
-            height="16"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="text-peach"
-            aria-hidden="true"
-          >
-            <circle cx="8" cy="8" r="7" />
-            <path d="M6.5 6.5l.5.5M9.5 6.5l-.5.5M6.5 9.5l.5-.5M9.5 9.5l-.5-.5" />
-          </svg>
+          <FaSmile size={16} className="text-peach" aria-hidden="true" />
           <span>Feeling</span>
         </button>
       </div>

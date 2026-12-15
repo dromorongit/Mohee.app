@@ -14,6 +14,7 @@ import WhoToFollow from "@/components/who-to-follow"
 import { PostComposer } from "@/components/post-composer"
 import { PostDeleteButton } from "@/components/post-delete-button"
 import { EmptyPosts } from "@/components/empty-posts"
+import { FaCamera, FaCrown } from "react-icons/fa"
 import Link from "next/link"
 
 type PostClient = {
@@ -163,20 +164,7 @@ export default async function ProfilePage({
                 className="absolute right-[-4px] bottom-[-6px] min-h-[40px] min-w-[40px] rounded-full bg-orange-deep text-ink flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-deep"
                 aria-label="Change profile photo"
               >
-                <svg
-                  width="18"
-                  height="18"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="text-white"
-                  aria-hidden="true"
-                >
-                  <rect width="18" height="18" x="1" y="1" rx="2" ry="2" />
-                  <circle cx="8" cy="9" r="3" />
-                </svg>
+                <FaCamera size={16} className="text-white" aria-hidden="true" />
               </a>
             )}
           </div>
@@ -186,19 +174,8 @@ export default async function ProfilePage({
             </h1>
             <p className="text-xs drop-shadow-sm">@{user.username}</p>
             {user.userType === "CREATOR" && (
-              <span className="inline-flex items-center gap-1 rounded-full border border-orange-deep/30 bg-orange-deep/10 px-2 py-0.5 text-xs font-semibold text-orange-deep">
-                <svg
-                  width="10"
-                  height="10"
-                  viewBox="0 0 10 10"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    fill="currentColor"
-                    d="M5 1 3.5 5 2 5 3 8 1.5 10 5 7 8.5 10 7 8 6 5 5 5 1z"
-                  />
-                </svg>
+              <span className="inline-flex items-center gap-1 rounded-full border border-orange-deep/30 bg-orange-deep/20 px-2 py-0.5 text-xs font-semibold text-orange-deep">
+                <FaCrown size={10} aria-hidden="true" />
                 Creator
               </span>
             )}
