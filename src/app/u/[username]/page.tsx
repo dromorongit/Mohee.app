@@ -203,11 +203,11 @@ export default async function ProfilePage({
               </a>
             )}
           </div>
-          <div className="flex flex-col leading-tight">
-            <h1 className="text-xl font-bold tracking-tight max-w-[240px] line-clamp-2">
+          <div className="relative z-10 flex flex-col leading-tight">
+            <h1 className="text-xl font-bold tracking-tight max-w-[240px] line-clamp-2 drop-shadow-md">
               {user.displayName ?? user.username}
             </h1>
-            <p className="text-xs opacity-80">@{user.username}</p>
+            <p className="text-xs drop-shadow-sm">@{user.username}</p>
             <div className="flex items-center gap-1 mt-0.5">{roleBadge}</div>
             {user.school && (
               <p className="text-xs opacity-70 mt-0.5 line-clamp-1 max-w-[240px]">
