@@ -13,6 +13,7 @@ import { CoverUploader } from "@/components/cover-uploader"
 import WhoToFollow from "@/components/who-to-follow"
 import { PostComposer } from "@/components/post-composer"
 import { PostDeleteButton } from "@/components/post-delete-button"
+import { EmptyPosts } from "@/components/empty-posts"
 import Link from "next/link"
 
 type PostClient = {
@@ -83,30 +84,6 @@ export default async function ProfilePage({
     createdAt: post.createdAt,
   }))
 
-  const roleBadge =
-    user.userType === "CREATOR" ? (
-      <span className="text-xs font-semibold rounded-full border border-ink/20 bg-sky/10 px-3 py-1 flex items-center gap-1">
-        <svg
-          width="12"
-          height="12"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="text-ink"
-          aria-hidden="true"
-        >
-          <path d="M2 6l2-2 2 2 2-2 2 2H2z" />
-        </svg>
-        Creator
-      </span>
-    ) : (
-      <span className="text-xs font-semibold rounded-full border border-ink/20 bg-peach/10 px-3 py-1">
-        Student
-      </span>
-    )
-
   return (
     <PageShell>
       <header className="flex items-center justify-between gap-2 mb-2">
@@ -171,8 +148,8 @@ export default async function ProfilePage({
 
       <section className="relative w-full mb-2">
         <CoverUploader imageUrl={user.coverImageUrl ?? undefined} isOwn={isOwn} />
-        <div className="flex items-end gap-3 -mt-16 px-4">
-          <div className="relative">
+        <div className="absolute left-4 bottom-0 right-4 flex items-end gap-3 px-2">
+          <div className="relative shrink-0">
             <Avatar
               username={user.username ?? undefined}
               displayName={user.displayName ?? undefined}
@@ -183,18 +160,18 @@ export default async function ProfilePage({
             {isOwn && (
               <a
                 href="/settings/profile"
-                className="absolute right-1 bottom-1 min-h-[44px] min-w-[44px] rounded-full border border-ink/20 bg-background text-ink flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange"
+                className="absolute right-[-4px] bottom-[-6px] min-h-[40px] min-w-[40px] rounded-full bg-orange-deep text-ink flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-deep"
                 aria-label="Change profile photo"
               >
                 <svg
-                  width="14"
-                  height="14"
+                  width="18"
+                  height="18"
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  className="text-ink"
+                  className="text-white"
                   aria-hidden="true"
                 >
                   <rect width="18" height="18" x="1" y="1" rx="2" ry="2" />
@@ -203,12 +180,28 @@ export default async function ProfilePage({
               </a>
             )}
           </div>
-          <div className="relative z-10 flex flex-col leading-tight">
+          <div className="flex flex-col leading-tight shrink-0">
             <h1 className="text-xl font-bold tracking-tight max-w-[240px] line-clamp-2 drop-shadow-md">
               {user.displayName ?? user.username}
             </h1>
             <p className="text-xs drop-shadow-sm">@{user.username}</p>
-            <div className="flex items-center gap-1 mt-0.5">{roleBadge}</div>
+            {user.userType === "CREATOR" && (
+              <span className="inline-flex items-center gap-1 rounded-full border border-orange-deep/30 bg-orange-deep/10 px-2 py-0.5 text-xs font-semibold text-orange-deep">
+                <svg
+                  width="10"
+                  height="10"
+                  viewBox="0 0 10 10"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    fill="currentColor"
+                    d="M5 1 3.5 5 2 5 3 8 1.5 10 5 7 8.5 10 7 8 6 5 5 5 1z"
+                  />
+                </svg>
+                Creator
+              </span>
+            )}
             {user.school && (
               <p className="text-xs opacity-70 mt-0.5 line-clamp-1 max-w-[240px]">
                 {user.school}
@@ -218,17 +211,17 @@ export default async function ProfilePage({
         </div>
       </section>
 
-      <div className="w-full">
-        <div className="flex justify-between px-4 mb-1">
-          <div className="text-center">
+      <div className="w-full border-t border-b border-ink/10">
+        <div className="flex px-4 py-3">
+          <div className="flex-1 text-center py-2">
             <p className="text-sm font-bold">{postCount}</p>
             <p className="text-xs opacity-70">Posts</p>
           </div>
-          <div className="text-center">
+          <div className="flex-1 text-center border-l border-ink/10 px-2 py-2">
             <p className="text-sm font-bold">{followerCount}</p>
             <p className="text-xs opacity-70">Followers</p>
           </div>
-          <div className="text-center">
+          <div className="flex-1 text-center border-l border-ink/10 px-2 py-2">
             <p className="text-sm font-bold">{followingCount}</p>
             <p className="text-xs opacity-70">Following</p>
           </div>
@@ -239,7 +232,25 @@ export default async function ProfilePage({
         <div className="w-full px-4 mb-2">
           <div className="flex gap-2">
             <a href="/settings/profile" className="flex-1">
-              <PrimaryButton>Edit Profile</PrimaryButton>
+              <PrimaryButton
+                className="bg-orange-deep active:bg-orange-deep/90 focus-visible:ring-orange-deep"
+              >
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="text-ink mr-2"
+                  aria-hidden="true"
+                >
+                  <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 14.9l-3-3 4.1-4.2zM13.5 8.5l-4 4" />
+                </svg>
+                Edit Profile
+              </PrimaryButton>
             </a>
             <ShareButton />
           </div>
@@ -247,7 +258,7 @@ export default async function ProfilePage({
       )}
 
       {user.bio && (
-        <p className="px-4 text-sm max-w-[300px] line-clamp-3 opacity-90 mb-2">
+        <p className="px-4 text-sm leading-relaxed opacity-90 mb-2 line-clamp-3">
           {user.bio}
         </p>
       )}
@@ -259,9 +270,7 @@ export default async function ProfilePage({
       <div className="w-full border-t border-ink/10 pt-4 px-4">
         <h2 className="text-sm font-semibold mb-3">Posts</h2>
         {clientPosts.length === 0 ? (
-          <p className="text-sm opacity-70 text-center">
-            {isOwn ? "Share your first post soon." : "No posts yet."}
-          </p>
+          <EmptyPosts isOwn={isOwn} />
         ) : (
           <div className="flex flex-col gap-4">
             {clientPosts.map((post) => (

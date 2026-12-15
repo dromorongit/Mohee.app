@@ -122,7 +122,7 @@ export function CoverUploader({ imageUrl, isOwn = false }: CoverUploaderProps) {
   }
 
   return (
-    <div className="relative w-full h-32 rounded-2xl overflow-hidden">
+    <div className="relative w-full h-[220px] rounded-2xl overflow-hidden">
       {preview || currentUrl ? (
         <img
           src={preview || currentUrl}
